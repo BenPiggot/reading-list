@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from reading_list.models import Book
+from models import Book
 
 app = FastAPI()
 
