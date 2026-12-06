@@ -1,8 +1,9 @@
-from fastapi import HTTPException
-from sqlmodel import select
+from fastapi import HTTPException, Query
+from sqlmodel import col, select
 from app.database import get_session, SessionDep
-from app.models import Book, BookUpdate, BookCreate
+from app.models import Book, BookUpdate, BookCreate, ReadingStatus
 from sqlalchemy import text
+from typing import Annotated
 
 from fastapi import APIRouter
 
@@ -16,8 +17,21 @@ def healthcheck(session: SessionDep):
     return {"status": "ok", "database": db_name}
 
 @router.get("/", response_model=list[Book])
-def get_books(session: SessionDep, q: str | None = None) -> list[Book]:
-    return session.exec(select(Book)).all()
+def get_books(session: SessionDep,
+               title: Annotated[str | None, Query(max_length=255)] = None,
+               author: Annotated[str | None, Query(max_length=255)] = None,
+               status: ReadingStatus | None = None,
+               rating: Annotated[int | None, Query(ge=1, le=5)] = None) -> list[Book]:
+    query = select(Book)
+    if title:
+        query = query.where(col(Book.title).contains(title, autoescape=True))
+    if author:
+        query = query.where(col(Book.author).contains(author, autoescape=True))
+    if rating is not None:
+        query = query.where(Book.rating == rating)
+    if status is not None:
+        query = query.where(Book.status == status)
+    return session.exec(query).all()
 
 @router.get("/{book_id}", response_model=Book)
 def get_book(session: SessionDep, book_id: int, q: str | None = None) -> Book:
