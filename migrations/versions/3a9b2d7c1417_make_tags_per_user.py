@@ -34,7 +34,7 @@ def downgrade() -> None:
     # WARNING: constraint name is None; this directive will fail as
     # rendered.  Add a name, or use a naming convention; see
     # https://alembic.sqlalchemy.org/en/latest/naming.html
-    op.drop_constraint(None, 'tag', type_='foreignkey')
+    op.drop_constraint('fk_tag_user_id_user', 'tag', type_='foreignkey')
     op.drop_index(op.f('ix_tag_user_id'), table_name='tag')
     op.drop_column('tag', 'user_id')
     # ### end Alembic commands ###

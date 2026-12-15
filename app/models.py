@@ -46,7 +46,7 @@ class Book(SQLModel, table=True):
 class Tag(SQLModel, table=True):
     __table_args__ = (UniqueConstraint("name", "user_id", name="unique_tag_user"),)
     id: int | None = Field(default=None, primary_key=True)
-    name: str = Field(max_length=50, unique=True)
+    name: str = Field(max_length=50)
     user_id: int = Field(foreign_key="user.id", index=True)
 
 
