@@ -18,4 +18,4 @@ def get_session() -> Generator[Session, None, None]:
     with Session(engine) as session:
         yield session
 
-SessionDep: TypeAlias= Annotated[Session, Depends(get_session)]
+SessionDep: TypeAlias = Annotated[Session, Depends(get_session)]

@@ -16,12 +16,13 @@ class Settings(BaseSettings):
 
     API_V1_STR: str = "/api/v1"
     # 60 minutes * 24 hours * 8 = 8 days
-    # ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 8
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     # FRONTEND_HOST: str = "http://localhost:5173"
     FASTAPI_ENV: Literal["development", "production"] = "development"
 
     PROJECT_NAME: str = "Reading List"
     DATABASE_URL: str
+    SECRET_KEY: str
 
     @field_validator("DATABASE_URL")
     @classmethod
